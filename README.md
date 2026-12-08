@@ -72,7 +72,10 @@ $ cmake -B bin -S . \
     -DFLTK_OPTION_LARGE_FILE=ON \
     -DFLTK_BUILD_HTML_DOCS=OFF \
     -DFLTK_BUILD_PDF_DOCS=OFF \
+    -DFLTK_BUILD_FLUID=OFF \
+    -DFLTK_BUILD_FLTK_OPTIONS=OFF
 ```
+To build for debug builds, use `-DCMAKE_BUILD_TYPE=Debug` instead of `-DCMAKE_BUILD_TYPE=Release`.
 For pango support on linux (for rtl and cjk text), you can use `-DFLTK_USE_PANGO=ON`.
 
 Otherwise, these options can be added to the CMakeLists.txt file:
@@ -86,6 +89,8 @@ Otherwise, these options can be added to the CMakeLists.txt file:
     set(OPTION_LARGE_FILE ON CACHE BOOL " " FORCE)
     set(FLTK_BUILD_HTML_DOCS OFF CACHE BOOL " " FORCE)
     set(FLTK_BUILD_PDF_DOCS OFF CACHE BOOL " " FORCE)
+    set(FLTK_BUILD_FLUID OFF CACHE BOOL " " FORCE)
+    set(FLTK_BUILD_FLTK_OPTIONS OFF CACHE BOOL " " FORCE)
 ```
 
 An example app:
